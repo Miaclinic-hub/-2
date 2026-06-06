@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arexvy – วัคซีนป้องกันไวรัส RSV | Mi-A Clinic เชียงใหม่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Kanit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A2342; --navy-mid:#1A3A5C;
+    --teal:#077A8A; --teal-mid:#0A9BAE; --teal-light:#D0EDF1; --teal-pale:#EDF7F9;
+    --mint:#5BC8C8; --white:#FFFFFF; --off-white:#F7FBFC;
+    --gray-dark:#1E2D3A; --gray:#3C4A55; --gray-mid:#64748B; --gray-light:#E2EDF0;
+    --orange:#D4580A; --orange-light:#FEF0E6;
+    --red:#C0202E; --red-light:#FDF2F2;
+    --green:#1B6B3A; --green-light:#E8F5EE;
+    --gold:#E6A800;
+    --r-sm:10px; --r-md:16px; --r-lg:24px;
+    --sh-sm:0 2px 10px rgba(7,122,138,.10);
+    --sh-md:0 6px 28px rgba(7,122,138,.14);
+    --sh-lg:0 18px 52px rgba(10,35,66,.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Sarabun',Calibri,sans-serif;
+    font-size:16px; line-height:1.75; color:var(--gray-dark);
+    background:var(--white);
+  }
+  h1,h2,h3,.display{font-family:'Kanit',Calibri,sans-serif;}
+  img,svg{display:block;}
+  a{color:inherit; text-decoration:none;}
+  .container{max-width:1100px; margin:0 auto; padding:0 28px;}
+  .section{padding:88px 0;}
+  .section--alt{background:var(--teal-pale);}
+
+  /* ---------- animations ---------- */
+  @keyframes fadeUp{from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);}}
+  .fade-up{animation:fadeUp .65s ease both;}
+  .fade-up-2{animation:fadeUp .65s .15s ease both;}
+  .fade-up-3{animation:fadeUp .65s .3s ease both;}
+  @keyframes pulse{0%,100%{transform:scale(1); opacity:.55;} 50%{transform:scale(1.08); opacity:.85;}}
+
+  /* ---------- navbar ---------- */
+  .navbar{
+    position:sticky; top:0; z-index:100;
+    background:rgba(10,35,66,.82);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:72px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Kanit',sans-serif; font-weight:700; font-size:18px; color:var(--white);}
+  .nav-links{display:flex; align-items:center; gap:6px;}
+  .nav-links a{
+    font-size:14px; font-weight:600; color:rgba(255,255,255,.82);
+    padding:9px 16px; border-radius:999px; transition:.2s;
+  }
+  .nav-links a:hover{background:rgba(255,255,255,.08); color:var(--white);}
+  .nav-links a.cta-pill{
+    background:linear-gradient(135deg,var(--teal),var(--teal-mid));
+    color:var(--white); margin-left:8px;
+  }
+  .nav-links a.cta-pill:hover{filter:brightness(1.08); background:linear-gradient(135deg,var(--teal),var(--teal-mid));}
+  @media(max-width:640px){
+    .nav-links a:not(.cta-pill){display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden; min-height:560px;
+    background:var(--navy); color:var(--white);
+    display:flex; align-items:center;
+  }
+  .orb{position:absolute; border-radius:50%; filter:blur(60px); opacity:.45; pointer-events:none;}
+  .orb1{width:420px; height:420px; background:radial-gradient(circle,var(--teal-mid),transparent 70%); top:-140px; left:-100px;}
+  .orb2{width:340px; height:340px; background:radial-gradient(circle,var(--mint),transparent 70%); bottom:-160px; right:-60px;}
+  .orb3{width:260px; height:260px; background:radial-gradient(circle,var(--teal),transparent 70%); top:40%; left:55%;}
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1fr 320px; gap:48px; align-items:center;
+    padding:120px 0 64px;
+  }
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{display:none;}
+  }
+  .badge-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+    border-radius:999px; padding:8px 18px; font-size:13px; font-weight:600;
+    color:var(--mint); margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(56px,8.5vw,94px); font-weight:800; letter-spacing:8px;
+    color:var(--white); line-height:1.05; margin-bottom:14px;
+  }
+  .hero .subtitle{font-size:clamp(20px,3vw,28px); font-weight:600; color:var(--mint); margin-bottom:10px;}
+  .hero .tagline{font-style:italic; font-size:14px; color:rgba(91,200,200,.75); margin-bottom:28px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px;}
+  .tag-row span{
+    font-size:13px; font-weight:600; color:rgba(255,255,255,.85);
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+    border-radius:999px; padding:8px 18px;
+  }
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(135deg,var(--teal),var(--teal-mid));
+    color:var(--white); font-weight:700; font-size:16px;
+    padding:16px 32px; border-radius:999px; box-shadow:var(--sh-md);
+    transition:.2s; border:none; cursor:pointer;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:var(--sh-lg);}
+  .hero-visual{display:flex; align-items:center; justify-content:center; position:relative; height:320px;}
+  .shield-ring{
+    position:relative; width:220px; height:220px; border-radius:50%;
+    border:2px solid rgba(91,200,200,.35);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .shield-ring::before{
+    content:''; position:absolute; inset:-26px; border-radius:50%;
+    background:radial-gradient(circle,rgba(91,200,200,.35),transparent 70%);
+    animation:pulse 3s ease-in-out infinite;
+  }
+  .shield-ring .core{
+    position:relative; z-index:2; width:140px; height:140px; border-radius:50%;
+    background:linear-gradient(160deg,var(--navy-mid),var(--navy));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--sh-lg);
+  }
+
+  /* ---------- section header ---------- */
+  .eyebrow{
+    font-size:11px; font-weight:700; letter-spacing:3.5px; text-transform:uppercase;
+    color:var(--teal); margin-bottom:12px;
+  }
+  .sec-title{
+    font-size:clamp(26px,4vw,36px); font-weight:700; color:var(--navy); margin-bottom:16px;
+  }
+  .sec-title .muted{font-weight:400; font-size:.62em; color:var(--gray-mid);}
+  .sec-desc{max-width:720px; color:var(--gray); font-size:16px;}
+  .sec-head{margin-bottom:48px;}
+
+  /* ---------- card grids: virus / who choices ---------- */
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:28px;}
+  @media(max-width:900px){
+    .grid-3, .grid-2{grid-template-columns:1fr;}
+  }
+
+  /* virus-grid cards */
+  .v-card{
+    background:var(--white); border:1px solid var(--gray-light); border-top:4px solid var(--teal);
+    border-radius:var(--r-md); padding:32px 28px; transition:.25s;
+  }
+  .v-card:hover{transform:translateY(-5px); box-shadow:var(--sh-md);}
+  .v-card.c2{border-top-color:var(--navy-mid);}
+  .v-card.c3{border-top-color:var(--orange);}
+  .v-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:50%; font-weight:700; font-size:14px;
+    color:var(--white); background:var(--teal); margin-bottom:18px;
+  }
+  .v-card.c2 .v-num{background:var(--navy-mid);}
+  .v-card.c3 .v-num{background:var(--orange);}
+  .v-icon{font-size:38px; margin-bottom:14px;}
+  .v-card h3{font-size:19px; font-weight:700; color:var(--navy); margin-bottom:10px;}
+  .v-card p{color:var(--gray); font-size:15px;}
+
+  /* comp-grid (danger) cards */
+  .c-card{background:var(--white); border:1px solid var(--gray-light); border-radius:var(--r-md); overflow:hidden; transition:.25s;}
+  .c-card:hover{transform:translateY(-5px); box-shadow:var(--sh-md);}
+  .c-head{padding:18px 24px; font-family:'Kanit',sans-serif; font-weight:700; font-size:16px; color:var(--white);}
+  .c-card.a1 .c-head{background:var(--orange);}
+  .c-card.a2 .c-head{background:var(--red);}
+  .c-card.a3 .c-head{background:var(--navy-mid);}
+  .c-icon-block{display:flex; align-items:center; justify-content:center; height:108px; font-size:46px;}
+  .c-card.a1 .c-icon-block{background:var(--orange-light);}
+  .c-card.a2 .c-icon-block{background:var(--red-light);}
+  .c-card.a3 .c-icon-block{background:var(--teal-pale);}
+  .c-sub{
+    font-style:italic; font-size:13px; color:var(--gray-mid);
+    padding:12px 24px; border-left:3px solid var(--orange); background:var(--off-white);
+  }
+  .c-card.a2 .c-sub{border-left-color:var(--red);}
+  .c-card.a3 .c-sub{border-left-color:var(--navy-mid);}
+  .c-body{padding:22px 24px; background:var(--white);}
+  .c-body ul{list-style:none;}
+  .c-body li{position:relative; padding-left:20px; margin-bottom:8px; font-size:14.5px; color:var(--gray);}
+  .c-body li::before{content:'▸'; position:absolute; left:0; color:var(--orange); font-weight:700;}
+  .c-card.a2 .c-body li::before{color:var(--red);}
+  .c-card.a3 .c-body li::before{color:var(--navy-mid);}
+
+  /* who-grid cards */
+  .w-card{background:var(--white); border:1px solid var(--gray-light); border-radius:var(--r-md); overflow:hidden; transition:.25s;}
+  .w-card:hover{transform:translateY(-5px); box-shadow:var(--sh-md);}
+  .w-head{
+    padding:22px 26px; font-family:'Kanit',sans-serif; font-weight:700; font-size:18px;
+    color:var(--white); display:flex; align-items:center; gap:12px;
+  }
+  .w-card.teal .w-head{background:linear-gradient(120deg,var(--teal),var(--teal-mid));}
+  .w-card.navy .w-head{background:linear-gradient(120deg,var(--navy),var(--navy-mid));}
+  .w-body{padding:26px;}
+  .w-sub{font-style:italic; font-size:13.5px; color:var(--gray-mid); margin-bottom:18px;}
+  .w-list{list-style:none;}
+  .w-list li{display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; font-size:15px; color:var(--gray);}
+  .w-prefix{
+    flex:none; font-size:13px; font-weight:700; border-radius:6px; padding:3px 8px;
+  }
+  .w-card.teal .w-prefix{color:var(--teal); background:var(--teal-pale);}
+  .w-card.navy .w-prefix{color:var(--navy-mid); background:var(--off-white);}
+  .who-foot{text-align:center; font-size:13.5px; font-style:italic; color:var(--gray-mid); margin-top:30px;}
+
+  /* efficacy stat cards */
+  .e-card{background:var(--white); border:1px solid var(--gray-light); border-radius:var(--r-md); padding:0 0 28px; overflow:hidden; transition:.25s;}
+  .e-card:hover{transform:translateY(-5px); box-shadow:var(--sh-md);}
+  .e-top{padding:14px 28px; font-size:13px; font-weight:700; color:var(--white); background:var(--teal);}
+  .e-card.c2 .e-top{background:var(--navy-mid);}
+  .e-card.c3 .e-top{background:var(--gold);}
+  .e-num{font-family:'Kanit',sans-serif; font-size:48px; font-weight:800; color:var(--teal); padding:24px 28px 6px;}
+  .e-card.c2 .e-num{color:var(--navy-mid);}
+  .e-card.c3 .e-num{color:var(--gold);}
+  .e-label{font-weight:700; color:var(--navy); padding:0 28px; margin-bottom:6px;}
+  .e-cap{font-style:italic; font-size:13.5px; color:var(--gray-mid); padding:0 28px;}
+  .duration-bar{
+    margin-top:36px; display:flex; align-items:center; gap:20px;
+    background:var(--white); border:1px solid var(--teal-light); border-radius:var(--r-md);
+    padding:24px 30px; box-shadow:var(--sh-sm);
+  }
+  .duration-bar .clock{font-size:34px;}
+  .duration-bar p{font-size:15px; color:var(--gray);}
+  .duration-bar b{color:var(--teal);}
+  .duration-bar b.nv{color:var(--navy);}
+
+  /* schedule section */
+  .sched-wrap{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media(max-width:900px){.sched-wrap{grid-template-columns:1fr;}}
+  .s-card{background:var(--white); border:1px solid var(--gray-light); border-radius:var(--r-md); overflow:hidden;}
+  .s-head{padding:20px 26px; font-family:'Kanit',sans-serif; font-weight:700; font-size:17px; color:var(--white);}
+  .s-card.teal .s-head{background:linear-gradient(120deg,var(--teal),var(--teal-mid));}
+  .s-card.navym .s-head{background:var(--navy-mid);}
+  .s-body{padding:30px 26px;}
+  .dose-badge{
+    width:140px; height:140px; border-radius:50%; background:var(--teal); color:var(--white);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    margin:0 auto 24px; box-shadow:var(--sh-md);
+  }
+  .dose-badge .num{font-family:'Kanit',sans-serif; font-size:46px; font-weight:800; line-height:1;}
+  .dose-badge .lbl{font-size:13px; font-weight:600; margin-top:4px;}
+  .s-body p{font-size:14.5px; color:var(--gray); text-align:center; margin-bottom:14px;}
+  .s-note{
+    font-size:14px; color:var(--green); background:var(--green-light);
+    border-radius:var(--r-sm); padding:14px 18px; text-align:center;
+  }
+  .se-group{margin-bottom:18px;}
+  .se-group h4{font-size:15px; font-weight:700; color:var(--navy); margin-bottom:8px;}
+  .se-group p{color:var(--gray); font-size:14.5px;}
+  .callout{
+    margin-top:8px; background:#FFF8E6; border:1px solid var(--gold);
+    border-radius:var(--r-sm); padding:18px 20px; font-size:14px; color:#5C4400;
+    display:flex; gap:12px;
+  }
+  .callout .ic{font-size:20px; flex:none;}
+
+  /* contraindications */
+  .contra-wrap{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media(max-width:900px){.contra-wrap{grid-template-columns:1fr;}}
+  .x-card{border-radius:var(--r-md); padding:30px 28px; border:1px solid;}
+  .x-card.red{background:var(--red-light); border-color:#F4C9CC;}
+  .x-card.green{background:var(--green-light); border-color:#C7E6D4;}
+  .x-card h3{font-family:'Kanit',sans-serif; font-size:18px; font-weight:700; margin-bottom:18px;}
+  .x-card.red h3{color:var(--red);}
+  .x-card.green h3{color:var(--green);}
+  .x-card h4{font-size:14.5px; font-weight:700; color:var(--navy); margin:16px 0 8px;}
+  .x-card ul{list-style:none;}
+  .x-card li{position:relative; padding-left:22px; margin-bottom:8px; font-size:14.5px; color:var(--gray);}
+  .x-card.red li::before{content:'✕'; position:absolute; left:0; color:var(--red); font-weight:700; font-size:13px;}
+  .x-card.green p{font-size:14.5px; color:var(--gray); margin-bottom:16px;}
+  .vax-item{
+    display:flex; align-items:center; gap:12px; background:var(--white);
+    border:1px solid var(--gray-light); border-radius:999px; padding:12px 20px;
+    font-size:14px; font-weight:600; color:var(--gray-dark); margin-bottom:10px;
+  }
+  .vax-item .ic{font-size:18px;}
+
+  /* CTA closing */
+  .cta-section{
+    position:relative; overflow:hidden; background:var(--navy); color:var(--white);
+    text-align:center; padding:104px 0;
+  }
+  .cta-glow{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:700px; height:700px; border-radius:50%;
+    background:radial-gradient(circle,rgba(91,200,200,.22),transparent 65%);
+    pointer-events:none;
+  }
+  .cta-section h2{position:relative; font-size:clamp(28px,4.5vw,42px); font-weight:800; margin-bottom:14px;}
+  .cta-section .sub{position:relative; font-style:italic; color:var(--mint); font-size:17px; margin-bottom:46px;}
+  .chip-row{position:relative; display:flex; justify-content:center; flex-wrap:wrap; gap:18px; margin-bottom:48px;}
+  .chip{
+    min-width:140px; background:rgba(255,255,255,.07); border:1px solid rgba(91,200,200,.35);
+    border-radius:var(--r-md); padding:22px 18px; backdrop-filter:blur(6px);
+  }
+  .chip .ic{font-size:26px; margin-bottom:10px;}
+  .chip .main{font-family:'Kanit',sans-serif; font-weight:700; font-size:20px; color:var(--white);}
+  .chip .desc{font-size:12.5px; color:rgba(255,255,255,.65); margin-top:4px;}
+  .cta-section .clinic-line{position:relative; font-style:italic; font-size:14px; color:rgba(255,255,255,.7); margin-top:22px;}
+  .cta-section .disclaimer{
+    position:relative; font-size:11.5px; color:rgba(255,255,255,.4); margin-top:34px;
+    max-width:680px; margin-left:auto; margin-right:auto; line-height:1.7;
+  }
+  @media(max-width:640px){
+    .section{padding:60px 0;}
+    .hero-grid{padding:96px 0 48px;}
+    .chip{min-width:110px; padding:16px 12px;}
+    .chip-row{gap:12px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5BC8C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"/>
+        <path d="M9 12 C10 13.2 11 13.6 12 13.6 C14 13.6 15.2 12 15.2 12 M12 8.5 V13.6"/>
+      </svg>
+      Mi-A Clinic
+    </div>
+    <nav class="nav-links">
+      <a href="#what">RSV คืออะไร</a>
+      <a href="#danger">ภาวะแทรกซ้อน</a>
+      <a href="#who">ใครควรฉีด</a>
+      <a href="#efficacy">ประสิทธิภาพ</a>
+      <a href="#schedule">ตารางฉีด</a>
+      <a href="#consult" class="cta-pill">ปรึกษาแพทย์</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <span class="orb orb1"></span>
+  <span class="orb orb2"></span>
+  <span class="orb orb3"></span>
+  <div class="container hero-grid">
+    <div>
+      <div class="badge-pill fade-up">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"/>
+        </svg>
+        Mi-A Clinic | Health Education
+      </div>
+      <h1 class="fade-up-2">AREXVY</h1>
+      <p class="subtitle fade-up-2">วัคซีนป้องกันไวรัส RSV</p>
+      <p class="tagline fade-up-2">RSVPreF3 OA — AS01E-adjuvanted Respiratory Syncytial Virus Vaccine (GSK)</p>
+      <div class="tag-row fade-up-3">
+        <span>รู้จักไวรัส RSV</span>
+        <span>เข้าใจวัคซีน</span>
+        <span>ป้องกันปอดอักเสบ</span>
+      </div>
+      <a href="#consult" class="btn-primary fade-up-3">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 5a2 2 0 012-2h2.5a1 1 0 011 .8l1 4a1 1 0 01-.5 1.1L7.5 10a11 11 0 006.5 6.5l1.1-1.5a1 1 0 011.1-.5l4 1a1 1 0 01.8 1V19a2 2 0 01-2 2h-1C9.6 21 3 14.4 3 6V5z"/>
+        </svg>
+        ปรึกษาแพทย์ฟรี
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="shield-ring">
+        <div class="core">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#5BC8C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"/>
+            <path d="M9 12 L11 14 L15.5 9.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3.3 RSV คืออะไร ============ -->
+<section class="section" id="what">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">ทำความรู้จัก</p>
+      <h2 class="sec-title">ไวรัส RSV คืออะไร? <span class="muted">Respiratory Syncytial Virus</span></h2>
+      <p class="sec-desc">RSV เป็นไวรัสทางเดินหายใจที่พบได้ทุกปี ไม่ใช่แค่โรคของเด็กเล็ก — ในผู้สูงอายุก็สามารถทำให้ป่วยรุนแรงถึงขั้นต้องนอนโรงพยาบาลได้</p>
+    </div>
+    <div class="grid-3">
+      <div class="v-card">
+        <div class="v-num">1</div>
+        <div class="v-icon">🦠</div>
+        <h3>ไวรัสทางเดินหายใจตามฤดูกาล</h3>
+        <p>Respiratory Syncytial Virus (RSV) แพร่กระจายผ่านละอองฝอยและการสัมผัส มักระบาดในช่วงปลายฝน–หนาว</p>
+      </div>
+      <div class="v-card c2">
+        <div class="v-num">2</div>
+        <div class="v-icon">🫁</div>
+        <h3>ลงปอดง่ายในผู้สูงอายุ</h3>
+        <p>เมื่ออายุมากขึ้น ภูมิคุ้มกันถดถอย เชื้อสามารถลุกลามจากทางเดินหายใจส่วนบนลงสู่ปอด ก่อให้เกิดปอดอักเสบรุนแรง</p>
+      </div>
+      <div class="v-card c3">
+        <div class="v-num">3</div>
+        <div class="v-icon">🔁</div>
+        <h3>ติดซ้ำได้ตลอดชีวิต</h3>
+        <p>ภูมิคุ้มกันจากการติดเชื้อตามธรรมชาติอยู่ได้ไม่นาน จึงสามารถติดเชื้อ RSV ซ้ำได้เรื่อยๆ ในทุกวัย</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3.4 ภาวะแทรกซ้อน ============ -->
+<section class="section section--alt" id="danger">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">ทำไมต้องระวัง</p>
+      <h2 class="sec-title">RSV ในผู้สูงอายุ อันตรายกว่าที่คิด</h2>
+    </div>
+    <div class="grid-3">
+      <div class="c-card a1">
+        <div class="c-head">01 · ปอดอักเสบ / หลอดลมอักเสบ</div>
+        <div class="c-icon-block">🫁</div>
+        <div class="c-sub">Lower Respiratory Tract Disease (LRTD)</div>
+        <div class="c-body">
+          <ul>
+            <li>เชื้อลงปอด ทำให้หายใจลำบาก</li>
+            <li>เสี่ยงต้องนอนโรงพยาบาล / ห้อง ICU</li>
+            <li>พบบ่อยในผู้สูงอายุ ≥ 60 ปี</li>
+            <li>อาการรุนแรงกว่าไข้หวัดทั่วไป</li>
+          </ul>
+        </div>
+      </div>
+      <div class="c-card a2">
+        <div class="c-head">02 · กระตุ้นโรคประจำตัวกำเริบ</div>
+        <div class="c-icon-block">❤️</div>
+        <div class="c-sub">Exacerbation of Chronic Disease</div>
+        <div class="c-body">
+          <ul>
+            <li>โรคหอบหืด / ถุงลมโป่งพอง (COPD) กำเริบ</li>
+            <li>ภาวะหัวใจล้มเหลวแย่ลง</li>
+            <li>เบาหวานคุมระดับน้ำตาลยากขึ้น</li>
+          </ul>
+        </div>
+      </div>
+      <div class="c-card a3">
+        <div class="c-head">03 · เสี่ยงเสียชีวิต</div>
+        <div class="c-icon-block">⚠️</div>
+        <div class="c-sub">Hospitalization &amp; Mortality</div>
+        <div class="c-body">
+          <ul>
+            <li>ผู้สูงอายุที่เข้า รพ. ด้วย RSV เสี่ยงภาวะแทรกซ้อนรุนแรง</li>
+            <li>ระบบหายใจล้มเหลวเฉียบพลัน</li>
+            <li>ใช้เวลาฟื้นตัวนาน กระทบคุณภาพชีวิต</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3.5 ใครควรฉีด ============ -->
+<section class="section" id="who">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">ข้อบ่งชี้</p>
+      <h2 class="sec-title">ใครควรฉีด Arexvy?</h2>
+    </div>
+    <div class="grid-2">
+      <div class="w-card teal">
+        <div class="w-head">👴 อายุ ≥ 60 ปี (ทุกคน)</div>
+        <div class="w-body">
+          <p class="w-sub">FDA อนุมัติ และ ACIP/CDC แนะนำ — ใช้วิจารณญาณร่วมกับแพทย์ (Shared Clinical Decision-Making)</p>
+          <ul class="w-list">
+            <li><span class="w-prefix">✅</span> ผู้ใหญ่อายุ 60 ปีขึ้นไปทุกคน</li>
+            <li><span class="w-prefix">✅</span> โดยเฉพาะผู้ที่ยังไม่เคยติดเชื้อ RSV รุนแรงมาก่อน</li>
+            <li><span class="w-prefix">✅</span> ฉีดเพียงครั้งเดียว (Single dose)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="w-card navy">
+        <div class="w-head">🛡️ กลุ่มเสี่ยงสูง (ควรพิจารณาเป็นพิเศษ)</div>
+        <div class="w-body">
+          <p class="w-sub">ผู้ที่มีโรคประจำตัวหรือภาวะเสี่ยง เช่น:</p>
+          <ul class="w-list">
+            <li><span class="w-prefix">🔹</span> โรคปอดเรื้อรัง (COPD / หอบหืด)</li>
+            <li><span class="w-prefix">🔹</span> หัวใจล้มเหลว / โรคหัวใจเรื้อรัง</li>
+            <li><span class="w-prefix">🔹</span> เบาหวาน / โรคไตเรื้อรัง</li>
+            <li><span class="w-prefix">🔹</span> ภูมิคุ้มกันบกพร่อง หรืออาศัยในบ้านพักผู้สูงอายุ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="who-foot">* ปรึกษาแพทย์เพื่อประเมินความเหมาะสมก่อนรับวัคซีนทุกครั้ง</p>
+  </div>
+</section>
+
+<!-- ============ 3.6 ประสิทธิภาพ ============ -->
+<section class="section section--alt" id="efficacy">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">Clinical Evidence</p>
+      <h2 class="sec-title">ประสิทธิภาพของ Arexvy</h2>
+      <p class="sec-desc">ข้อมูลจากการศึกษาเฟส 3 AReSVi-006 ในผู้ใหญ่อายุ ≥ 60 ปี กว่า 24,000 คน ใน 17 ประเทศ ติดตามผลต่อเนื่องหลายฤดูกาลของ RSV</p>
+    </div>
+    <div class="grid-3">
+      <div class="e-card">
+        <div class="e-top">ป้องกันปอดอักเสบจาก RSV</div>
+        <div class="e-num">82.6%</div>
+        <div class="e-label">ป้องกันโรคทางเดินหายใจส่วนล่าง (LRTD)</div>
+        <div class="e-cap">หลังฉีด 1 เข็ม ในผู้ใหญ่ ≥ 60 ปี</div>
+      </div>
+      <div class="e-card c2">
+        <div class="e-top">ป้องกันอาการรุนแรง</div>
+        <div class="e-num">94.1%</div>
+        <div class="e-label">ป้องกัน LRTD ชนิดรุนแรง</div>
+        <div class="e-cap">ลดความเสี่ยงนอนโรงพยาบาลจาก RSV</div>
+      </div>
+      <div class="e-card c3">
+        <div class="e-top">ป้องกันการติดเชื้อ</div>
+        <div class="e-num">~71.7%</div>
+        <div class="e-label">ป้องกันการติดเชื้อทางเดินหายใจเฉียบพลัน (ARI)</div>
+        <div class="e-cap">จากเชื้อ RSV โดยรวม</div>
+      </div>
+    </div>
+    <div class="duration-bar">
+      <span class="clock">⏱</span>
+      <p><b>ระยะเวลาป้องกัน:</b> วัคซีนเพียง <b class="nv">1 เข็ม</b> ยังคงให้ผลป้องกันต่อเนื่องได้นานถึง <b>3 ฤดูกาลของ RSV</b> แม้ประสิทธิภาพจะค่อยๆ ลดลงตามเวลา (ข้อมูลจาก AReSVi-006)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3.7 การฉีด & ผลข้างเคียง ============ -->
+<section class="section" id="schedule">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">ข้อมูลสำหรับผู้รับวัคซีน</p>
+      <h2 class="sec-title">การฉีด &amp; ผลข้างเคียง</h2>
+    </div>
+    <div class="sched-wrap">
+      <div class="s-card teal">
+        <div class="s-head">💉 ฉีดเพียงครั้งเดียว (Single Dose)</div>
+        <div class="s-body">
+          <div class="dose-badge">
+            <span class="num">1</span>
+            <span class="lbl">เข็ม / ครั้ง</span>
+          </div>
+          <p>Arexvy ฉีดเข้ากล้ามเนื้อเพียง 1 เข็ม ไม่ต้องฉีดกระตุ้นซ้ำตามตารางปกติ — แพทย์อาจพิจารณาฉีดซ้ำในอนาคตตามคำแนะนำที่อัปเดต</p>
+          <div class="s-note">✅ สามารถฉีดพร้อมหรือห่างจากวัคซีนไข้หวัดใหญ่และวัคซีนอื่นได้ โดยฉีดคนละตำแหน่ง — ปรึกษาแพทย์ก่อนรับวัคซีนร่วมกัน</div>
+        </div>
+      </div>
+      <div class="s-card navym">
+        <div class="s-head">⚠️ ผลข้างเคียงที่พบบ่อย</div>
+        <div class="s-body" style="text-align:left;">
+          <div class="se-group">
+            <h4>บริเวณที่ฉีด (พบบ่อย ~23–29%)</h4>
+            <p>ปวด · บวม · แดงบริเวณที่ฉีด</p>
+          </div>
+          <div class="se-group">
+            <h4>อาการทั่วไป (มักหายภายในไม่กี่วัน)</h4>
+            <p>อ่อนเพลีย • ปวดเมื่อยกล้ามเนื้อ / ปวดข้อ • ปวดศีรษะ</p>
+          </div>
+          <div class="callout">
+            <span class="ic">💡</span>
+            <p>อาการข้างเคียงส่วนใหญ่ไม่รุนแรงและหายได้เอง พบอาการรุนแรงน้อยกว่า 1% — มีรายงานเฝ้าระวังภาวะ Guillain-Barré syndrome ในบางราย ซึ่งพบได้น้อยมาก ควรปรึกษาแพทย์หากมีอาการผิดปกติหลังฉีด</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3.8 ข้อห้าม & การฉีดร่วม ============ -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">ก่อนรับวัคซีน</p>
+      <h2 class="sec-title">ข้อห้ามและการฉีดร่วมกับวัคซีนอื่น</h2>
+    </div>
+    <div class="contra-wrap">
+      <div class="x-card red">
+        <h3>✗ ข้อห้าม (Contraindications)</h3>
+        <h4>ไม่ควรฉีดในผู้ที่:</h4>
+        <ul>
+          <li>เคยแพ้รุนแรง (Anaphylaxis) ต่อ Arexvy</li>
+          <li>แพ้ส่วนประกอบของวัคซีนหรือสาร AS01E adjuvant</li>
+        </ul>
+        <h4>⏸ ควรเลื่อนการฉีดเมื่อ:</h4>
+        <ul>
+          <li>กำลังป่วยเฉียบพลันระดับปานกลาง–รุนแรง หรือมีไข้สูง</li>
+          <li>มีประวัติ Guillain-Barré syndrome — ควรปรึกษาแพทย์ก่อนตัดสินใจ</li>
+        </ul>
+      </div>
+      <div class="x-card green">
+        <h3>✓ ฉีดร่วมกับวัคซีนอื่นได้ (ปรึกษาแพทย์)</h3>
+        <p>Arexvy เป็น Non-live (recombinant adjuvanted) vaccine ข้อมูลการศึกษาบางส่วนพบว่าสามารถพิจารณาฉีดร่วมกับวัคซีนอื่นได้ คนละตำแหน่ง:</p>
+        <div class="vax-item"><span class="ic">💉</span> Influenza vaccine (วัคซีนไข้หวัดใหญ่)</div>
+        <div class="vax-item"><span class="ic">💉</span> Pneumococcal vaccine (วัคซีนนิวโมคอคคัส)</div>
+        <div class="vax-item"><span class="ic">💉</span> Shingrix (วัคซีนงูสวัด)</div>
+        <div class="vax-item"><span class="ic">💉</span> COVID-19 vaccine</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3.9 CTA / Closing ============ -->
+<section class="cta-section" id="consult">
+  <span class="cta-glow"></span>
+  <div class="container">
+    <h2>ปกป้องปอดของคุณจาก RSV</h2>
+    <p class="sub">ด้วย Arexvy วัคซีนเพียง 1 เข็ม ลดความเสี่ยงปอดอักเสบรุนแรงได้ถึง 94%</p>
+    <div class="chip-row">
+      <div class="chip"><div class="ic">💉</div><div class="main">1 เข็ม</div><div class="desc">ฉีดครั้งเดียว</div></div>
+      <div class="chip"><div class="ic">👴</div><div class="main">≥ 60 ปี</div><div class="desc">แนะนำโดย ACIP/CDC</div></div>
+      <div class="chip"><div class="ic">🛡️</div><div class="main">82.6%</div><div class="desc">ป้องกัน RSV-LRTD</div></div>
+      <div class="chip"><div class="ic">📅</div><div class="main">3 ฤดูกาล</div><div class="desc">ป้องกันต่อเนื่อง</div></div>
+    </div>
+    <a href="https://www.miaskinclinics.com" class="btn-primary" target="_blank" rel="noopener">ปรึกษาแพทย์ที่ Mi-A Clinic</a>
+    <p class="clinic-line">มีอา คลินิก | เชียงใหม่</p>
+    <p class="disclaimer">ข้อมูลอ้างอิง: AReSVi-006 Phase 3 Trial (PubMed/PMC), CDC ACIP Evidence-to-Recommendations — ข้อมูลเพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์ส่วนบุคคล</p>
+  </div>
+</section>
+
+</body>
+</html>
